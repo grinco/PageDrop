@@ -1,5 +1,5 @@
 # Dockerfile — PageDrop host service
-FROM node:24-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
