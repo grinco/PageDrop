@@ -1,0 +1,33 @@
+# Weekly version updates. Security updates are separate and arrive at once.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Skip releases younger than a week, so a bad or hijacked one is found first.
+    cooldown:
+      default-days: 7
+    groups:
+      # Minor and patch updates share one pull request; each major gets its own.
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # The types must match the Node major in the Dockerfile and ci.yml.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # The Node base image. When its major changes, also change node-version in
+  # .github/workflows/ci.yml and @types/node. Prefer LTS (even) majors.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
