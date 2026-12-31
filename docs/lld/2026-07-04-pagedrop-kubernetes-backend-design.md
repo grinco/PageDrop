@@ -201,7 +201,7 @@ default stays `appsscript`; `gcp` and `kubernetes` are opt-in.
 
 ### Dockerfile
 
-`node:20-alpine`; copies the repo, runs `npm ci`, launches
+`node:24-alpine` (was `node:20-alpine` until 2026-12-31; Node 20 is end-of-life); copies the repo, runs `npm ci`, launches
 `tsx src/host/server.ts`. Exposes `8080`/`8081`, runs as a non-root user,
 declares `/data` as a volume.
 
